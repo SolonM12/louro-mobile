@@ -1,9 +1,7 @@
 import {View, Text} from 'react-native'
 import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator , screenOptions} from '@react-navigation/native-stack'
-import Login from '@screens/Login'
-import Cadastro from '@screens/Cadastro'
-import Main from './src/screens/Main'
+import {Main, Login, Cadastro} from '@screens'
 import { supabase } from './src/services/supabaseClient'
 import { useEffect, useState } from 'react'
 
