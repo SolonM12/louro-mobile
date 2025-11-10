@@ -4,19 +4,13 @@ import { Card } from '../components/Card';
 import { AddButton } from '../components/AddButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+//Página Principal onde pode ver as OS
+
 AsyncStorage.getItem('@supabase.auth.token').then(console.log);
 
 function Main() {
   return (
     <View style={styles.container}>
-      {/* Cabeçalho */}
-      <View style={styles.cabecalho}>
-        <Image
-          style={styles.image}
-          source={require('../../assets/images/Logo-branca.png')}
-        />
-      </View>
-
       {/* Corpo com rolagem */}
       <ScrollView
         style={styles.body}
@@ -38,9 +32,6 @@ function Main() {
         <Card />
       </ScrollView>
         <AddButton />
-
-      {/* Navegação */}
-      <View style={styles.navigation}></View>
     </View>
   );
 }
@@ -60,7 +51,7 @@ const styles = StyleSheet.create({
     width: 60,
   },
   body: {
-    backgroundColor: 'red',
+
     flex: 1,
   },
   scrollContent: {

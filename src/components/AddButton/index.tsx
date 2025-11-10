@@ -2,10 +2,11 @@ import React from 'react'
 import { TouchableOpacity, Text , StyleSheet} from 'react-native'
 import { supabase } from '../../services/supabaseClient'
 
-
+//Está funcionando como Logout Button provisóriamente apenas para testes.
 
 export const AddButton = () => {
 
+    //Função de Logout
     const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
 
@@ -31,7 +32,7 @@ const styles= StyleSheet.create({
         alignItems:'center',
         justifyContent:'center',
         borderRadius:15,
-        bottom:146,
+        bottom:31,
         right:18
     }
 })
