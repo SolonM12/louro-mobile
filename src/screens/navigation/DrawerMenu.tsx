@@ -16,6 +16,7 @@ export default function Drawermenu() {
               {/*Aqui ele Serve o componente de navegação Tabs que alternara entre as telas o principais*/}
                 <Drawer.Screen name="Home" component={Tabs} />
                 <Drawer.Screen name="Profile" component={Tabs} />
+                <Drawer.Screen name="Sobre" component={Tabs} />
              </Drawer.Navigator>
     )
 }

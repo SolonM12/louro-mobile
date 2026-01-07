@@ -5,6 +5,7 @@ import {Main, Login, Cadastro} from '@screens'
 import { supabase } from './src/services/supabaseClient'
 import { useEffect, useState } from 'react'
 import DrawerMenu from './src/screens/navigation/DrawerMenu'
+import { OsInfo } from './src/screens/OsInfo'
 
 const Stack =  createNativeStackNavigator();
 
@@ -25,12 +26,17 @@ export default function App(){
   return(
     <NavigationContainer  >
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {session?
-        <Stack.Screen name='Cabecalho' component={DrawerMenu}/>
-        :
-        <Stack.Screen name='Login' component={Login}/>
-      }
-        <Stack.Screen name='Cadastro' component={Cadastro}/>
+        {session? (
+    <>
+      <Stack.Screen name="Drawer" component={DrawerMenu} />
+      <Stack.Screen name="OsInfo" component={OsInfo} />
+    </>
+  ) : (
+    <>
+      <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="Cadastro" component={Cadastro} />
+    </>
+  )}
       </Stack.Navigator>
     </NavigationContainer> 
   )

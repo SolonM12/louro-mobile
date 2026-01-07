@@ -3,6 +3,7 @@ import React from 'react'
 import Main from '../Main'
 import Perfil from '../(tabs)/Perfil'
 import { Ionicons } from "@expo/vector-icons";
+import { Relatorios } from '../(tabs)/Relatorios';
 
 const Tab = createBottomTabNavigator()
 
@@ -20,7 +21,7 @@ export default function Tabs() {
               tabBarIcon:()=> <Ionicons name='home' size={25} color={'#fff'} />
 
             }} />
-            <Tab.Screen name='Relatorios' component={Main} options={{
+            <Tab.Screen name='Relatorios' component={Relatorios} options={{
               tabBarIcon:()=> <Ionicons name='reader' size={25} color={'#fff'} />
 
             }} />

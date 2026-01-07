@@ -1,16 +1,22 @@
+import { useNavigation } from '@react-navigation/native'
 import React from 'react'
-import { View, Text, TouchableOpacity, StyleSheet} from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet, Pressable} from 'react-native'
+
 
 export const Card = () => {
+
+  const navigation =useNavigation();
+
   return (
-  <View style={styles.corpo}>
+  <Pressable 
+  onPress={()=>
+    navigation.navigate('OsInfo')
+  }
+  style={styles.corpo}>
     <Text style={styles.titulo}>
         OS:{'1234'}
     </Text>
-    <TouchableOpacity>
-
-    </TouchableOpacity>
-  </View>
+  </Pressable>
 )}
 
 const styles = StyleSheet.create({
