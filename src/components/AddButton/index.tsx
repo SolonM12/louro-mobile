@@ -9,7 +9,7 @@ export const        AddButton = () => {
     const handleForm= ()=>{
         {cadastro?setCadastro(false):setCadastro(true)}
     }
-    if(!cadastro){
+    if(cadastro){
         return( 
         <View style={styles.formulario}>
             <Text style={{margin:15, color:'#fff', fontWeight:'800'}}>Nova Ordem de Serviço</Text>

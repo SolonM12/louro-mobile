@@ -21,7 +21,7 @@ export default function Tabs() {
               tabBarIcon:()=> <Ionicons name='home' size={25} color={'#fff'} />
 
             }} />
-            <Tab.Screen name='Relatorios' component={Relatorios} options={{
+            <Tab.Screen name='Histórico ' component={Relatorios} options={{
               tabBarIcon:()=> <Ionicons name='reader' size={25} color={'#fff'} />
 
             }} />

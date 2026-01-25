@@ -6,6 +6,7 @@ import { supabase } from './src/services/supabaseClient'
 import { useEffect, useState } from 'react'
 import DrawerMenu from './src/screens/navigation/DrawerMenu'
 import { OsInfo } from './src/screens/OsInfo'
+import { OsData } from './src/screens/OsData.tsx'
 
 const Stack =  createNativeStackNavigator();
 
@@ -30,6 +31,7 @@ export default function App(){
     <>
       <Stack.Screen name="Drawer" component={DrawerMenu} />
       <Stack.Screen name="OsInfo" component={OsInfo} />
+      <Stack.Screen name="OsData" component={OsData}/>
     </>
   ) : (
     <>
