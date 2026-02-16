@@ -1,8 +1,10 @@
-import React from 'react'
 import { Text, TouchableOpacity, StyleSheet } from 'react-native'
-export const RegisterButton = ({Props}) => {
+
+
+export const RegisterButton = ({Props, abrir}) => {
+
   return (
-  <TouchableOpacity style={styles.finalizar}>
+  <TouchableOpacity style={styles.finalizar} onPress={abrir}>
     <Text style={{color:'#fff'}}>
       {Props}
     </Text>

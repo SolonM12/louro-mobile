@@ -26,7 +26,7 @@ const styles= StyleSheet.create({
         width:200,
         borderWidth:1,
         borderColor:'#c9c9c9',
-        borderRadius:100,
+        borderRadius:10,
         margin:5
     },
     Titulo:{

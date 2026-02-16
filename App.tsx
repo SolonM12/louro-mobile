@@ -6,7 +6,7 @@ import { supabase } from './src/services/supabaseClient'
 import { useEffect, useState } from 'react'
 import DrawerMenu from './src/screens/navigation/DrawerMenu'
 import { OsInfo } from './src/screens/OsInfo'
-import { OsData } from './src/screens/OsData.tsx'
+import { OsData } from './src/screens/OsData'
 
 const Stack =  createNativeStackNavigator();
 

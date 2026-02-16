@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { View , Text, Pressable, StyleSheet, ScrollView, TouchableOpacity} from 'react-native'
-
+import { RegisterButton } from '../../components/RegisterButton'
 export const OsInfo = () => {
   const navigation = useNavigation();
   return (
@@ -10,44 +10,40 @@ export const OsInfo = () => {
           OS: {1234}
       </Text>
       <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'InspVisual'})}>
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'InspVisual', titulo:'Inspeção Visual', funcaoBotao:'Adicionar Fotos'})}>
             <Text>Inspeção Visual</Text>
         </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'EnElIni'})}>
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'EnElIni', titulo:'Ensaios Elétricos', funcaoBotao: 'Adicionar Teste'})}>
             <Text>Ensaios Elétricos</Text>
         </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'EnMec'})}>
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'EnMec', titulo:'Ensaios Mecânicos', funcaoBotao:'Adicionar Ensaio'})}>
             <Text>Ensaios Mecânicos</Text>
         </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'Rel'})}>
+        {/* <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'Rel'})}>
             <Text>Relatório</Text>
-        </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'Orc'})}>
+        </Pressable> */}
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'Orc', titulo: 'Orçamento', funcaoBotao:'Adicionar Item'})}>
             <Text>Orçamento</Text>
         </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'Compras'})}>
+        {/* <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'Compras'})}>
             <Text>Compras</Text>
-        </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'RelBob'})}>
+        </Pressable> */}
+        {/* <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'RelBob'})}>
             <Text>Relatório de Bobinagem</Text>
-        </Pressable>
+        </Pressable> */}
 
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'RelMont'})}>
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'RelMont', titulo:'Relatório de Montagem', funcaoBotao: 'Adicionar Relatório'})}>
             <Text>Relatório de Montagem</Text>
         </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'EnElFin'})}>
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'EnElFin', titulo:'Ensaios Elétricos Finais', funcaoBotao: 'Adicionar Teste'})}>
             <Text>Ensaios Elétricos finais</Text>
         </Pressable>
-        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'RelPin'})}>
+        <Pressable style={styles.selector} onPress={()=>navigation.navigate('OsData',{tipo:'RelPin', titulo:'Relatório de Pintura', funcaoBotao:'Adicionar Relatório'})}>
             <Text>Relatório de Pintura</Text>
         </Pressable>
       </ScrollView>
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.finalizar}>
-          <Text style={{color:'#fff'}}>
-            Marcar como Entregue
-          </Text>
-        </TouchableOpacity>
+        <RegisterButton Props={'Marcar como Entregue'}/>
       </View>
     </View>
   )
@@ -90,11 +86,4 @@ const styles = StyleSheet.create({
     alignItems:'center',
     
   },
-  finalizar:{
-    height:40,
-    width:200,
-    backgroundColor:'orange',
-    marginTop:20,
-    borderRadius:5
-  }
 })
