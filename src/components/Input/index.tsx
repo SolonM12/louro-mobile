@@ -7,10 +7,11 @@ type EntradaProps={
     titulo:string
 }
 export const Entrada = ({largura, titulo, placeholder}:EntradaProps ) => {
+
   return (
-    <View style={[styles.corpo, {width:largura}]}>
+    <View style={[styles.corpo, {width: largura + 50}]}>
         <Text style={styles.Titulo}> {titulo}</Text>
-        <TextInput placeholder={placeholder}>
+        <TextInput style={[styles.clicavel, {width:largura}]} placeholder={placeholder}>
 
         </TextInput>
     </View>
@@ -23,7 +24,6 @@ const styles= StyleSheet.create({
         flexDirection:'row',
         alignItems:'center',
         // justifyContent:'center',
-        width:200,
         borderWidth:1,
         borderColor:'#c9c9c9',
         borderRadius:10,
@@ -35,5 +35,8 @@ const styles= StyleSheet.create({
         height:20,
         paddingLeft:5,
         paddingRight:5
+    },
+    clicavel:{
+        backgroundColor:'purple'
     }
 })

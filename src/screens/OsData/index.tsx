@@ -1,18 +1,14 @@
 import React, { useState } from 'react'
-import { View, Text, ScrollView, StyleSheet} from 'react-native'
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity} from 'react-native'
+import { useNavigation } from '@react-navigation/native';
 import { RegisterButton } from '../../components/RegisterButton';
-import { CardMegometro } from './components/CardMegometro';
-import { CardMilliohm } from './components/CardMilliohm';
-import { TableOrcamento } from './components/TableOrcamento';
 import renderComponents from './utils/render';
-import MedicaoCard from './components/CardMec';
-import Foto from './components/Foto';
-import { Color } from 'react-native/types_generated/Libraries/Animated/AnimatedExports';
 import { lista } from './utils/exemplos';
 import { renderInput } from '../../components/RegisterButton/utils/renderInput';
+
 export function OsData({route}) {
 
-  
+    const navigation = useNavigation();  
     const [open, setOpen] = useState(false)
     const handleOpen= ()=>{
       open?console.log('handle Open ativado'):console.log('handle Open desativado');
@@ -28,12 +24,32 @@ export function OsData({route}) {
             <Text style={styles.cabecalhoInfoText}>Cliente</Text>
           </View>
         </View>
-        <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 10,  alignItems:'center', justifyContent:'space-around'}}>
+        {tipo === 'Orc' ? (
+            <View style={styles.container}>
+              {renderComponents(tipo, lista)}
+            </View>
+            ) : (
+        <ScrollView style={styles.container} 
+        contentContainerStyle={{ 
+          paddingBottom: 10,  
+          alignItems:'center', 
+          justifyContent:'space-around'
+          }}
+        >
           {renderComponents(tipo, lista)}
-        </ScrollView>
+        </ScrollView>)}
           {open && renderInput(tipo, handleOpen)}
         <View style={styles.buttonContainer}>
-          <RegisterButton Props={funcaoBotao} abrir={handleOpen}/>
+          {tipo==='InspVisual'?
+          (
+            <TouchableOpacity style={styles.finalizar} onPress={()=>navigation.navigate('Camera')}>
+              <Text style={{color:'#fff', fontWeight:500}}>
+                Adicionar foto
+              </Text>
+            </TouchableOpacity>
+
+          )
+          :(<RegisterButton Props={funcaoBotao} abrir={handleOpen}/>)}
         </View>
     </View>
     )
@@ -72,5 +88,14 @@ const styles = StyleSheet.create({
     backgroundColor:'#0e2e79',
     width:'100%',
     alignItems:'center'
-  }
+  },
+  finalizar:{
+    height:40,
+    width:200,
+    backgroundColor:'orange',
+    marginTop:20,
+    borderRadius:5,
+    alignItems:'center',
+    justifyContent:'center'
+  },
   })

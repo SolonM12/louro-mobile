@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react'
 import DrawerMenu from './src/screens/navigation/DrawerMenu'
 import { OsInfo } from './src/screens/OsInfo'
 import { OsData } from './src/screens/OsData'
+import CameraScreen from './src/screens/CameraScreen'
+
 
 const Stack =  createNativeStackNavigator();
 
@@ -32,6 +34,7 @@ export default function App(){
       <Stack.Screen name="Drawer" component={DrawerMenu} />
       <Stack.Screen name="OsInfo" component={OsInfo} />
       <Stack.Screen name="OsData" component={OsData}/>
+      <Stack.Screen name="Camera" component={CameraScreen}/>
     </>
   ) : (
     <>

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { View, Text, TextInput ,TouchableOpacity , StyleSheet} from 'react-native'
 import { Picker } from '@react-native-picker/picker'
 import { Entrada } from '../../../Input'
+import { SendButton } from '../../../SendButton'
 
 export const EnsEleInput = ({fechar}) => {
   const [option, setOption] = useState('megometro');
@@ -27,13 +28,13 @@ export const EnsEleInput = ({fechar}) => {
         {option=='megometro'?
         <>
         <View style={styles.registro}>
-          <Entrada largura={110} titulo='30s' placeholder=''/>
-          <Entrada largura={110} titulo='1m' placeholder=''/>
-          <Entrada largura={110} titulo='10m' placeholder=''/>
+          <Entrada largura={60} titulo='30s' placeholder=''/>
+          <Entrada largura={60} titulo='1m' placeholder=''/>
+          <Entrada largura={60} titulo='10m' placeholder=''/>
         </View>
         <View style={styles.registro}>
-          <Entrada largura={150} titulo='IP:'/>
-          <Entrada largura={150} titulo='IA:'/>
+          <Entrada largura={100} titulo='IP:'/>
+          <Entrada largura={100} titulo='IA:'/>
         </View>
         </>
         :
@@ -48,33 +49,34 @@ export const EnsEleInput = ({fechar}) => {
               <Picker.Item label='12 Cabos' value={'12'}/>
             </Picker>
           </View>
-          {
-            cabos == '3'?
-          <View style={styles.registro}>
-            <Entrada largura={110} titulo='1-2' placeholder=''/>
-            <Entrada largura={110} titulo='2-3' placeholder=''/>
-            <Entrada largura={110} titulo='3-1' placeholder=''/>
+          <View style={styles.testContainer}>  
+            {
+              cabos == '3'?
+              (
+                <View style={styles.registro}>
+                  <Entrada largura={58} titulo='1-2' placeholder=''/>
+                  <Entrada largura={58} titulo='2-3' placeholder=''/>
+                  <Entrada largura={58} titulo='3-1' placeholder=''/>
+                </View>
+              ):(
+                <View style={styles.registro}>
+                  <Entrada largura={58} titulo='1-4' placeholder=''/>
+                  <Entrada largura={58} titulo='2-5' placeholder=''/>
+                  <Entrada largura={58} titulo='3-6' placeholder=''/>
+                </View>
+                )
+            }
+            {cabos=='12'&&
+              <View style={styles.registro}>
+                <Entrada largura={58} titulo='7-10' placeholder=''/>
+                <Entrada largura={58} titulo='8-11' placeholder=''/>
+                <Entrada largura={58} titulo='9-12' placeholder=''/>
+              </View>
+            }
           </View>
-          :
-            <View style={styles.registro}>
-            <Entrada largura={110} titulo='1-4' placeholder=''/>
-            <Entrada largura={110} titulo='2-5' placeholder=''/>
-            <Entrada largura={110} titulo='3-6' placeholder=''/>
-          </View>
-          }
-          {cabos=='12'&&
-          <View style={styles.registro}>
-            <Entrada largura={110} titulo='7-10' placeholder=''/>
-            <Entrada largura={110} titulo='8-11' placeholder=''/>
-            <Entrada largura={110} titulo='9-12' placeholder=''/>
-          </View>
-          }
-
-        </>
+          </>
         }
-        <TouchableOpacity >
-          <Text>Adicionar</Text>
-        </TouchableOpacity>
+        <SendButton/>
     </View>
       )
     }
@@ -109,7 +111,18 @@ const styles =StyleSheet.create({
 
     },
     seletor:{
-      flexDirection:'row'
+      flexDirection:'row',
+      backgroundColor:'grey',
+      width:'80%',
+      alignItems:'center',
+      justifyContent:'flex-end'
+    },
+    testContainer:{
+      width:'100%',
+      height:200,
+      justifyContent:'space-around',
+      // backgroundColor:'grey'
+
     }
 
 })
