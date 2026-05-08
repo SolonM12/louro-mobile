@@ -1,18 +1,31 @@
 import React from 'react'
-import { Text, View, Image, StyleSheet, TouchableOpacity} from 'react-native'
+import { Text, View, Image, StyleSheet, TouchableOpacity, ActivityIndicator} from 'react-native'
 import logout from '../../services/auth/logout'
+import { crud } from '../../services/Crud/crud'
+import { useAuth } from '../../contexts/AuthContext'
+
 
 export default function Perfil() {
+ 
+  const {usuario, loading} = useAuth();
+
+  if (loading) {
+    return (
+      <View style={styles.Container}>
+        <ActivityIndicator size="large" color="grey" />
+      </View>
+    )
+  }
   return (
     <View style={styles.Container}>
       <View style={styles.Foto}>
         <Image/>
       </View>
       <Text style={{fontSize:16, fontWeight:'bold'}}>
-        Nome de usuario  
+        {usuario.nome} 
       </Text>
       <Text style={{fontSize:20, fontWeight:'bold'}}>
-        Unidade - Cidade
+        Unidade - {usuario.tb_unidade.nome}
       </Text>
       <TouchableOpacity style={styles.Button}>
         <Text>Editar Perfil</Text>

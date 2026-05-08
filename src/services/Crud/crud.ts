@@ -5,17 +5,28 @@ export function crud(table: string){
     // Definir as fuções que vão realizar o crud : GET, POST, READ, DELETE
     // 
     return{
-        create:(data: any)=>{
-            supabase.from(table).insert([data])
+        create: async (data: any)=>{
+            const {data: res, error} = await supabase
+            .from(table)
+            .insert([data])
+            return {data:res, error}
         },
-        read: ()=>{
-            supabase.from(table).select('*')
+        read: async ()=>{
+            const {data,error} = await supabase.from(table).select('*')
+            return {data, error}
         },
-        update:(id:number, data:any)=>{
-            supabase.from(table).update(data).eq('id',id)
+        update: async (colunaDoID:string ,id:any, data:any)=>{
+            const {data: res, error} = await supabase.from(table).update(data).eq(colunaDoID,id)
+            return {data,error}
         },
-        delete:(id:number)=>{
-            supabase.from(table).delete().eq('id',id)
-        } 
+        delete: async (colunaDoID:string ,id:any)=>{
+            const {data, error} = await
+            supabase.from(table).delete().eq(colunaDoID,id)
+            return {data, error}
+        },
+        selectEspecifico: async (coluna:string, parametro:string, filtro:string)=>{
+            const {data, error} = await supabase.from(table).select(coluna).eq(parametro,filtro)
+            return {data,error}
+        }
     }
 }
