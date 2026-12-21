@@ -1,4 +1,4 @@
- # Louro Mobile
+ # Louro OS Mobile
 <p align="left">
   <img src="https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white" alt="Expo 54" />
   <img src="https://img.shields.io/badge/React_Native-0.81.5-20232A?logo=react&logoColor=61DAFB" alt="React Native 0.81.5" />
