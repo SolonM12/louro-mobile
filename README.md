@@ -1,12 +1,21 @@
-Louro Mobile
+ # Louro Mobile
 <p align="left">
   <img src="https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white" alt="Expo 54" />
   <img src="https://img.shields.io/badge/React_Native-0.81.5-20232A?logo=react&logoColor=61DAFB" alt="React Native 0.81.5" />
   <img src="https://img.shields.io/badge/React-19.1-20232A?logo=react&logoColor=61DAFB" alt="React 19.1" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.9" />
   <img src="https://img.shields.io/badge/Supabase-2.76-3FCF8E?logo=supabase&logoColor=white" alt="Supabase JS 2.76" />
-</p>Aplicativo desenvolvido com React Native para apoiar fluxos de trabalho em campo e na oficina relacionados a ordens de serviço de manutenção eletromecânica. O projeto explora uma interface mobile para navegar entre ordens de serviço e registrar informações de inspeção, ensaios, orçamentos, montagem e pintura.
-Status do projeto: Em desenvolvimento. A autenticação e parte da navegação e das interfaces de formulários estão conectadas à infraestrutura da aplicação. Algumas telas de ordens de serviço ainda utilizam dados de exemplo ou placeholders, e a persistência dos formulários ainda não foi implementada.
+</p>
+<p>
+  Aplicativo desenvolvido com React Native para apoiar fluxos de trabalho em campo e na oficina relacionados a ordens de serviço de manutenção eletromecânica.
+   O projeto explora uma interface mobile para navegar entre ordens de serviço e registrar informações de inspeção, ensaios, orçamentos, montagem e pintura.
+</p>   
+<p>
+A ideia do projeto é ser uma versão complementar do sistema de ordens de serviço desktop da Louro, onde através da versão mobile um funcionário responsável pela produção faria a abertura, registro e acompanhamento das ordens de serviço no chão de fábrica, enquanto um administrador pode ter acesso ao acompanhamento e visualização do andamento de cada ordem de serviço pela versão desktop garantindo uma visão geral e estratégica da produção da empresa. 
+  
+</p>
+
+   Status do projeto: Em desenvolvimento. A autenticação e parte da navegação e das interfaces de formulários estão conectadas à infraestrutura da aplicação. Algumas telas de ordens de serviço ainda utilizam dados de exemplo ou placeholders, e a persistência dos formulários ainda não foi implementada.
 
 Sumário
 - Visão geral
@@ -93,44 +102,83 @@ Responsabilidades dos principais componentes
 - src/components/ reúne elementos de interface reutilizáveis e componentes de formulários.
 O serviço CRUD está disponível, mas os formulários de ordens de serviço presentes no repositório ainda não estão conectados a ele para persistir seus dados.
 Estrutura do projeto
+
 louro-mobile/
+
 ├── assets/                         # Imagens e ícones da aplicação
+
 ├── src/
+
 │   ├── components/
-│   │   ├── AddButton/
-│   │   ├── Cabecalho/
-│   │   ├── CameraComponent/
-│   │   ├── Card/
-│   │   ├── HistoryLogs/
-│   │   ├── Input/
-│   │   ├── RegisterButton/
-│   │   │   ├── components/         # Formulários elétricos, mecânicos, orçamento e pintura
-│   │   │   └── utils/
-│   │   ├── Seletor/
-│   │   └── SendButton/
+
+│   │    ├── AddButton/
+
+│   │    ├── Cabecalho/
+
+│   │    ├── CameraComponent/
+
+│   │    ├── Card/
+
+│   │    ├── HistoryLogs/
+
+│   │    ├── Input/
+
+│   │    ├── RegisterButton/
+
+│   │    │    ├── components/         # Formulários elétricos, mecânicos, orçamento e pintura
+
+│   │    │    └── utils/
+
+│   │    ├── Seletor/
+
+│   │    └── SendButton/
+
 │   ├── contexts/
-│   │   └── AuthContext.tsx
+
+│   │      └── AuthContext.tsx
+
 │   ├── screens/
-│   │   ├── (tabs)/                 # Perfil e histórico
-│   │   ├── CameraScreen/
-│   │   ├── navigation/             # Navegadores Drawer e Bottom Tabs
-│   │   ├── OsData/                 # Dados da OS e seções de formulários
-│   │   ├── OsInfo/                 # Seleção das seções da ordem de serviço
-│   │   ├── Cadastro.tsx
-│   │   ├── Login.tsx
-│   │   └── Main.tsx
+
+│   │      ├── (tabs)/                 # Perfil e histórico
+
+│   │      ├── CameraScreen/
+
+│   │      ├── navigation/             # Navegadores Drawer e Bottom Tabs
+
+│   │      ├── OsData/                 # Dados da OS e seções de formulários
+
+│   │      ├── OsInfo/                 # Seleção das seções da ordem de serviço
+
+│   │      ├── Cadastro.tsx
+
+│   │      ├── Login.tsx
+
+│   │      └── Main.tsx
+
 │   ├── services/
-│   │   ├── auth/                   # Login, cadastro e logout
-│   │   ├── Crud/
-│   │   └── supabaseClient.ts
+
+│   │      ├── auth/                   # Login, cadastro e logout
+
+│   │      ├── Crud/
+
+│   │      └── supabaseClient.ts
+
 │   └── utils/
+
 ├── App.tsx
+
 ├── app.json
+
 ├── babel.config.js
+
 ├── index.ts
+
 ├── package.json
+
 ├── tsconfig.json
+
 └── .gitignore
+
 Como começar
 Pré-requisitos
 - Node.js (recomenda-se uma versão LTS).
